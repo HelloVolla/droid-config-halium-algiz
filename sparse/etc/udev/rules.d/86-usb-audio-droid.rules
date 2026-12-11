@@ -1,0 +1,3 @@
+# The droid card handles USB audio through the audio HAL (usb_devices=true),
+# so keep module-udev-detect from also opening USB sound cards.
+SUBSYSTEM=="sound", KERNEL=="card*", SUBSYSTEMS=="usb", ENV{PULSE_IGNORE}="1"
