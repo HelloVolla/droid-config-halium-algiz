@@ -26,17 +26,12 @@ while [ ! -e /dev/socket/property_service ]; do sleep 0.1; done
 while [ "$(getprop vendor.service.nvram_init)" != "Ready" ]; do sleep 0.2; done
 
 
-# Load device-specific connectivity kernel modules starting with WLAN
-modprobe wmt_chrdev_wifi
-modprobe wlan_drv_gen4m
+# The connectivity modules (cfg80211, wlan_drv_gen4m_6877, bt, gps, fm)
+# come from modules-load.d, wait for the WLAN driver
+while [ ! -e /proc/net/wlan/dbgLevel ]; do sleep 0.2; done
 
 # Silence all wlan debug logging down to just errors/warnings
 printf '0xFF:0x03' > /proc/net/wlan/dbgLevel
-
-# Load other connectivity kernel modules as well now
-modprobe bt_drv_6877
-modprobe gps_drv
-modprobe fmradio_drv_connac2x
 
 # Wait for nvram yet again..
 while [ "$(getprop vendor.mtk.nvram.ready)" != "1" ]; do sleep 0.2; done
@@ -48,7 +43,7 @@ while [ ! -c /dev/wmtWifi ]; do sleep 0.2; done
 sleep 1
 
 # Finally enable the adapter in station mode
-echo S > /dev/wmtWifi
+echo P > /dev/wmtWifi
 
 
 # Enable WoWLAN to avoid network disconnect before suspend
