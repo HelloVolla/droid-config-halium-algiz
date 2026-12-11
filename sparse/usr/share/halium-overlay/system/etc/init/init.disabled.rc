@@ -1,0 +1,6 @@
+# PulseAudio loads the audio HAL itself; a second instance holds the
+# single-open /dev/ccci_aud and leaves calls without audio.
+service vendor.audio-hal-aidl /vendor/bin/hw/android.hardware.audio.service-aidl.mediatek_HYBRIS_DISABLED
+    disabled
+    oneshot
+    override
