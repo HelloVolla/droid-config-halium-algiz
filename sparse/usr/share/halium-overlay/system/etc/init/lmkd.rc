@@ -1,0 +1,7 @@
+# lmkd is critical on Android 16 and aborts in libmemevents without the
+# memevents BPF programs. Four aborts make init reboot, which stops the
+# container. Sailfish handles memory pressure itself, so this replaces
+# lmkd.rc to drop the boot_completed and reinit execs as well.
+service lmkd /system/bin/lmkd_HYBRIS_DISABLED
+    disabled
+    oneshot
