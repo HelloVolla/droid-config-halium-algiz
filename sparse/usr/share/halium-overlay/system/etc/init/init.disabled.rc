@@ -4,3 +4,11 @@ service vendor.audio-hal-aidl /vendor/bin/hw/android.hardware.audio.service-aidl
     disabled
     oneshot
     override
+
+# lmkd is critical on Android 16 and aborts in libmemevents without the
+# memevents BPF programs. Four aborts make init reboot, which stops the
+# container. Sailfish handles memory pressure itself.
+service lmkd /system/bin/lmkd_HYBRIS_DISABLED
+    disabled
+    oneshot
+    override
