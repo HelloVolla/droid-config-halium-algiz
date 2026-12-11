@@ -12,3 +12,10 @@ service lmkd /system/bin/lmkd_HYBRIS_DISABLED
     disabled
     oneshot
     override
+
+# Sailfish has no LiveDisplay client, and the sysfs service aborts at
+# start because none of its SunlightEnhancement nodes exist on algiz.
+service vendor.livedisplay-sysfs /vendor/bin/hw/vendor.lineage.livedisplay-service.sysfs_HYBRIS_DISABLED
+    disabled
+    oneshot
+    override
