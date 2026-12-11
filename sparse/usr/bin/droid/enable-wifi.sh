@@ -27,11 +27,7 @@ while [ "$(getprop vendor.service.nvram_init)" != "Ready" ]; do sleep 0.2; done
 
 
 # The connectivity modules (cfg80211, wlan_drv_gen4m_6877, bt, gps, fm)
-# come from modules-load.d, wait for the WLAN driver
-while [ ! -e /proc/net/wlan/dbgLevel ]; do sleep 0.2; done
-
-# Silence all wlan debug logging down to just errors/warnings
-printf '0xFF:0x03' > /proc/net/wlan/dbgLevel
+# come from modules-load.d
 
 # Wait for nvram yet again..
 while [ "$(getprop vendor.mtk.nvram.ready)" != "1" ]; do sleep 0.2; done
@@ -48,4 +44,8 @@ echo P > /dev/wmtWifi
 
 # Enable WoWLAN to avoid network disconnect before suspend
 while [ ! -e /sys/class/ieee80211/phy0 ]; do sleep 1; done
+
+# Silence all wlan debug logging down to just errors/warnings
+[ -e /proc/net/wlan/dbgLevel ] && printf '0xFF:0x03' > /proc/net/wlan/dbgLevel
+
 iw phy phy0 wowlan enable magic-packet
