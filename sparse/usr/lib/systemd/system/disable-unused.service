@@ -1,0 +1,12 @@
+[Unit]
+Description=Gate unused clocks and power domains after the Android modules
+After=droid-hal-init.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+TimeoutStartSec=180
+ExecStart=/usr/bin/droid/disable-unused.sh
+
+[Install]
+WantedBy=droid-hal-init.service
