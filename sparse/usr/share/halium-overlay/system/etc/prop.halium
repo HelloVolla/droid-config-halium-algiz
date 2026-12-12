@@ -8,3 +8,5 @@ ro.product.vendor.model=Volla Phone Quintus
 ro.product.vendor.manufacturer=Volla
 # urfkill expects this
 wifi.interface=wlan0
+# The MTK RIL only asserts on stuck requests on userdebug builds
+ro.build.type=user
